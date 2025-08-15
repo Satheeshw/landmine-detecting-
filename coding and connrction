@@ -1,0 +1,39 @@
+const int sensorPin = 2;    // Connect sensor output to pin 2
+const int ledRed = 10;
+const int ledGreen = 11;
+
+void setup() {
+    pinMode(sensorPin, INPUT);
+    pinMode(ledRed, OUTPUT);
+    pinMode(ledGreen, OUTPUT);
+    Serial.begin(9600);
+}
+
+void loop() {
+    int sensorState = digitalRead(sensorPin);
+    if (sensorState == HIGH) {
+        digitalWrite(ledRed, HIGH);
+        digitalWrite(ledGreen, LOW);
+        Serial.println("Metal detected!");
+    } else {
+        digitalWrite(ledRed, LOW);
+        digitalWrite(ledGreen, HIGH);
+        Serial.println("No metal detected.");
+    }
+    delay(500);
+}
+
+
+
+ Arduino Wiring Example:
+Sensor + (Orange wire) → Arduino 5V
+
+Sensor – (Black wire) → Arduino GND
+
+Sensor signal output → Arduino digital pin 2 (for example)
+
+Red LED anode → Arduino pin 10
+
+Green LED anode → Arduino pin 11
+
+LED cathodes → 220Ω resistors → Arduino GND
